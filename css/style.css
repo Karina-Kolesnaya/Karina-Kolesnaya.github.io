@@ -1,0 +1,822 @@
+/* CSS normalization */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    line-height: 1.15;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+}
+
+main {
+    display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    background-color: transparent;
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    margin: 0;
+    font: inherit;
+}
+
+button,
+select {
+    text-transform: none;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+    -webkit-appearance: button;
+    cursor: pointer;
+}
+
+button::-moz-focus-inner,
+[type="button"]::-moz-focus-inner,
+[type="reset"]::-moz-focus-inner,
+[type="submit"]::-moz-focus-inner {
+    padding: 0;
+    border-style: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+[hidden] {
+    display: none;
+}
+
+/* Base */
+:root {
+    --color-text: #282828;
+    --color-bg: #f2f2f2;
+
+    --text-muted-color: rgba(255, 255, 255, 0.7);
+
+    --font-family-primary: "Muli", sans-serif;
+    --font-family-secondary: "Merriweather", serif;
+}
+
+body {
+    font-family: var(--font-family-primary);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    min-width: 375px;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+h4 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+h5 {
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+p,
+ul,
+ol {
+    font-size: 1.25rem;
+    font-weight: 400;
+}
+
+/* Layout */
+.main-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: flex-end;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+[class*="__container"] {
+    width: 100%;
+    /* max-width: 1200px; */
+    margin: 0 auto;
+    padding: 50px 60px;
+}
+
+/* Heading */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1 320px;
+    max-width: 25%;
+    background-image: url(../img/karinakolesnaya.webp);
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.site-header:after {
+    position: absolute;
+    content: '';
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(22, 27, 33, 0) 0%, rgba(22, 27, 33, 0.01) 1%, rgba(22, 27, 33, 0.7) 70%, rgba(22, 27, 33, 0.7) 100%);
+}
+
+.site-header__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 60px 60px 52px;
+}
+
+h1.site-header__title {
+    font-weight: 400;
+    letter-spacing: 0em;
+    line-height: 1;
+}
+
+h1.site-header__title .title-primary {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-family: var(--font-family-secondary);
+    color: #ffffff;
+}
+
+h1.site-header__title .title-secondary {
+    display: inline-block;
+    color: var(--text-muted-color);
+    font-size: 1.15rem;
+    line-height: 1.5;
+}
+
+/* Menu */
+/* .menu__toggle {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.menu-icon__line {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 250ms ease, opacity 180ms ease;
+}
+
+.menu__toggle.is-open .menu-icon__line--top {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu__toggle.is-open .menu-icon__line--middle {
+    opacity: 0;
+}
+
+.menu__toggle.is-open .menu-icon__line--bottom {
+    transform: translateY(-6px) rotate(-45deg);
+} */
+
+
+ul.menu-nav__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+li.menu-nav__list-item a {
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: var(--text-muted-color);
+    transition: color 0.3s ease;
+}
+
+li.menu-nav__list-item a:hover {
+    color: #ffffff;
+}
+
+
+ul.socials {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.socials__item {
+    display: flex;
+}
+
+.socials__item__link {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+    background: #ffffff;
+    color: var(--color-text);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.socials__item__link:hover {
+    background: var(--color-text);
+    color: #ffffff;
+    transform: scale(1.2);
+}
+
+/* Main */
+.site-main {
+    flex: 1 320px;
+    max-width: 75%;
+}
+
+.section-heading {
+    max-width: 920px;
+    margin: 0 auto;
+    margin-bottom: 50px;
+}
+
+.section-heading__title {
+    font-family: var(--font-family-secondary);
+    font-size: 2.8125rem;
+}
+
+.section-heading__subtitle {
+    color: #666666;
+}
+
+/* Portfolio */
+.portfolio-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.portfolio-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 0;
+    aspect-ratio: 16/11;
+}
+
+.portfolio-item__screenshot {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+.portfolio-item__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portfolio-item__content {
+    cursor: pointer;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    opacity: 0;
+    visibility: hidden;
+    padding: 20px;
+    transition: opacity 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.portfolio-item:hover .portfolio-item__content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.portfolio-item__title {
+    font-family: var(--font-family-secondary);
+}
+
+.portfolio-item__subtitle {
+    font-size: 1rem;
+}
+
+.portfolio-item {
+    cursor: pointer;
+}
+
+.portfolio-item__info--extra {
+    display: none;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.portfolio-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(22, 27, 33, 0.82);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.portfolio-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.portfolio-modal__dialog {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.9fr);
+    width: min(1100px, 100%);
+    height: min(600px, calc(100vh - 60px));
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(22, 27, 33, 0.35);
+}
+
+.portfolio-modal__close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: #282828;
+    color: #ffffff;
+    font-family: var(--font-family-primary);
+    font-size: 2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.portfolio-modal__close svg {
+    stroke: #ffffff;
+}
+
+.portfolio-modal__close:hover,
+.portfolio-modal__close:focus-visible {
+    background: #666666;
+    transform: scale(1.05);
+}
+
+.portfolio-modal__image-wrap {
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #e5e5e5;
+}
+
+.portfolio-modal__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.portfolio-modal__body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    gap: 22px;
+    padding: 50px 25px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.portfolio-modal__title {
+    font-family: var(--font-family-secondary);
+    color: var(--color-text);
+}
+
+.portfolio-modal__description {
+    color: #666666;
+    font-size: 1.125rem;
+}
+
+.portfolio-modal__subtitle {
+    color: var(--color-text);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.portfolio-modal__description p {
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.portfolio-modal__description p+p {
+    margin-top: 14px;
+}
+
+.portfolio-modal__description img {
+    width: 100%;
+    max-height: 320px;
+    margin: 12px 0 20px;
+    object-fit: contain;
+    background: #f2f2f2;
+}
+
+.portfolio-modal__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.portfolio-modal__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 16px;
+    border: 1px solid #282828;
+    color: #282828;
+    font-size: 1rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.portfolio-modal__links a:hover,
+.portfolio-modal__links a:focus-visible {
+    background: #282828;
+    color: #ffffff;
+}
+
+
+/* Footer */
+.site-footer {
+    width: 100%;
+    background: var(--color-bg);
+    display: flex;
+    align-items: center;
+    padding-left: calc(25% + 60px);
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-right: 20px;
+}
+
+.site-footer__copyright {
+    font-size: 13px;
+    color: #ABB7B7;
+}
+
+@media (max-width: 1360px) {
+    .site-header__inner {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 1240px) {
+
+    p, ul, ol {
+        font-size: 1rem;
+    }
+
+    [class*="__container"] {
+        padding: 30px 20px;
+    }
+
+    /* Heading */
+    .site-header {
+        max-width: 30%;
+    }
+    
+    .site-header__inner {
+        gap: 20px;
+        padding: 20px;
+    }
+
+    h1.site-header__title .title-secondary {
+        line-height: 1.3;
+    }
+
+    li.menu-nav__list-item a {
+        font-size: 1rem;
+    }
+
+    /* Main */
+    .site-main {
+        flex: 1 320px;
+        max-width: 70%;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading__title {
+        font-size: 2rem;
+    }
+
+    /* Portfolio */
+    .portfolio-wrapper {
+        gap: 20px;
+    }
+
+    .portfolio-item {
+        gap: 15px;
+    }
+
+    .portfolio-item__content {
+        height: auto;
+        bottom: 0;
+        color: #ffffff;
+        opacity: 1;
+        visibility: visible;
+        padding: 10px;
+        min-height: 110px;
+    }
+
+    .portfolio-item__title {
+        font-size: 1rem;
+    }
+
+    .portfolio-item__subtitle {
+        font-size: 14px;
+    }
+
+
+    /* Footer */
+    .site-footer {
+        padding-left: calc(30% + 20px);
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .site-header {
+        position: relative;
+        max-width: 100%;
+        max-height: 230px;
+        width: 100%;
+        justify-content: center;
+        align-items: flex-start;
+        background-image: url(../img/karinakolesnaya-square.webp);
+        background-size: contain;
+        background-position: left;
+        background-color: #282828;
+        padding-left: 250px;
+    }
+
+    .site-header__inner {
+        gap: 15px;
+        padding: 0;
+    }
+
+    h1.site-header__title {
+        font-size: 1.2rem;
+    }
+
+    h1.site-header__title .title-primary {
+        margin-bottom: 0.5rem;
+    }
+
+    h1.site-header__title .title-secondary {
+        font-size: .9rem;
+        display: block;
+    }
+
+    ul.socials {
+        margin-top: 10px;
+    }
+
+    .socials__item__link {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+
+    .site-main {
+        max-width: 100%;
+        flex: auto;
+    }
+
+    .portfolio-modal {
+        padding: 20px;
+    }
+
+    .portfolio-modal__dialog {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+        height: min(600px, calc(100vh - 40px));
+        overflow: hidden;
+    }
+
+    .portfolio-modal__image-wrap {
+        min-height: 0;
+        height: 100%;
+    }
+
+    .portfolio-modal__body {
+        height: 100%;
+        padding: 20px 20px 40px 20px;
+        overflow-y: auto;
+    }
+
+    .site-footer {
+        padding-left: 20px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .portfolio-modal {
+        padding: 10px;
+    }
+
+    .portfolio-modal__image-wrap {
+        min-height: 0;
+        height: 100%;
+    }
+
+    .portfolio-modal__close {
+        top: 8px;
+        right: 8px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .portfolio-modal__body {
+        gap: 16px;
+    }
+
+    .portfolio-modal__description {
+        font-size: 1rem;
+    }
+
+    .portfolio-modal__links {
+        flex-direction: column;
+    }
+
+    .portfolio-modal__links a {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .site-header {
+        max-height: 140px;
+        background-size: contain;
+        padding-left: 150px;
+    }
+
+    .site-header__inner {
+        gap: 10px;
+    }
+
+    .site-main {
+        max-width: 100%;
+        flex: auto;
+    }
+
+
+    li.menu-nav__list-item a {
+        font-size: 0.9rem;
+        line-height: normal;
+    }
+
+
+    h1.site-header__title {
+        font-size: 1.2rem;
+    }
+
+    h1.site-header__title .title-primary {
+        margin-bottom: 0.5rem;
+    }
+
+    h1.site-header__title .title-secondary {
+        font-size: .65rem;
+        display: block;
+        line-height: normal;
+    }
+
+    ul.socials {
+        margin-top: 10px;
+    }
+
+    .socials__item__link {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+
+    .site-main {
+        max-width: 100%;
+        flex: auto;
+    }
+
+    .portfolio-modal {
+        padding: 20px;
+    }
+
+    .portfolio-modal__dialog {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+        height: min(600px, calc(100vh - 40px));
+        overflow: hidden;
+    }
+
+    .portfolio-modal__image-wrap {
+        min-height: 0;
+        height: 100%;
+    }
+
+    .portfolio-modal__body {
+        height: 100%;
+        padding: 20px 20px 40px 20px;
+        overflow-y: auto;
+    }
+
+    .site-footer {
+        padding-left: 20px;
+        justify-content: center;
+    }
+}
