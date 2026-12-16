@@ -186,7 +186,8 @@ ol {
     width: 100%;
     height: 100%;
     z-index: -1;
-    background: linear-gradient(to bottom, rgba(22, 27, 33, 0) 0%, rgba(22, 27, 33, 0.01) 1%, rgba(22, 27, 33, 0.7) 70%, rgba(22, 27, 33, 0.7) 100%);
+    /* background: linear-gradient(to bottom, rgba(22, 27, 33, 0) 0%, rgba(22, 27, 33, 0.01) 1%, rgba(22, 27, 33, 0.7) 70%, rgba(22, 27, 33, 0.7) 100%); */
+    background: linear-gradient(to bottom, rgba(22, 27, 33, 0) 0%, rgba(22, 27, 33, 0.01) 1%, rgb(0 0 0 / 25%) 70%, rgb(0 0 0 / 61%) 100%);
 }
 
 .site-header__inner {
@@ -318,7 +319,7 @@ ul.socials {
 /* Portfolio */
 .portfolio-wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
     gap: 30px;
 }
 
@@ -456,7 +457,7 @@ body.modal-open {
 .portfolio-modal__image {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .portfolio-modal__body {
@@ -541,7 +542,7 @@ body.modal-open {
 
 .site-footer__copyright {
     font-size: 13px;
-    color: #ABB7B7;
+    color: var(--color-text);
 }
 
 @media (max-width: 1360px) {
