@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const links = document.createElement('div');
             links.className = 'portfolio-modal__links';
-            extraInfo.querySelectorAll('a').forEach((link) => {
+            extraInfo.querySelectorAll('a.portfolio-item__linkbutton').forEach((link) => {
                 links.appendChild(link.cloneNode(true));
             });
             body.appendChild(links);
