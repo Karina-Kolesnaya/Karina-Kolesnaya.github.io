@@ -92,8 +92,8 @@ textarea {
 
 /* Base */
 :root {
-    --color-text: #282828;
-    --color-bg: #f2f2f2;
+    --color-text: #242424;
+    --color-bg: #feecf1;
 
     --text-muted-color: rgba(255, 255, 255, 0.7);
 
