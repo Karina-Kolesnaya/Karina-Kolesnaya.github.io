@@ -330,6 +330,7 @@ ul.socials {
     gap: 15px;
     z-index: 0;
     aspect-ratio: 16/11;
+    border: 1px solid #e91e6347;
 }
 
 .portfolio-item__screenshot {
@@ -382,6 +383,22 @@ ul.socials {
 
 .portfolio-item__info--extra {
     display: none;
+}
+
+.portfolio-item__description a {
+    display: inline-block;
+    padding: 10px 0;
+    word-break: break-word;
+    text-decoration: 1px underline;
+    text-underline-offset: 3px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color .2s ease;
+}
+
+.portfolio-item__description a:hover {
+    color: var(--color-text);
+    cursor: pointer;
+    text-decoration-color: inherit;
 }
 
 body.modal-open {
@@ -451,13 +468,18 @@ body.modal-open {
     min-height: 0;
     height: 100%;
     overflow: hidden;
-    background: #e5e5e5;
+    /* background: #e5e5e5; */
+    background: linear-gradient(110deg, #fffaf5 40%, #fdecec) top,
+                linear-gradient(227deg, #f6e8e9 25%, #fffaf5) bottom;
+    background-size: 100% 50%;
+    background-repeat: no-repeat;
+    
 }
 
 .portfolio-modal__image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .portfolio-modal__body {
@@ -691,6 +713,8 @@ body.modal-open {
     .portfolio-modal__image-wrap {
         min-height: 0;
         height: 100%;
+        background-size: 100%;
+        background: linear-gradient(90deg, #fffaf5 18%, #f6e8e9);
     }
 
     .portfolio-modal__body {
@@ -792,6 +816,10 @@ body.modal-open {
     .site-main {
         max-width: 100%;
         flex: auto;
+    }
+
+    .portfolio-wrapper {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     }
 
     .portfolio-modal {
